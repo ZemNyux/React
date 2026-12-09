@@ -2,7 +2,6 @@ import './App.css'
 import {useEffect, useState} from "react";
 
 export function App() {
-  const [count, setCount] = useState(0);
   const [comments, setComments] = useState([]);
 
   useEffect(() => {
@@ -41,12 +40,6 @@ export function App() {
       </main>
   );
 
-  return (
-      <><p>Text</p>
-        <button onClick={() => setCount(count + 1)}>{count}</button>
-      </>
-
-  );
 }
 
 export default App

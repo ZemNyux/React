@@ -28,7 +28,7 @@
 | [ViteReactJS20](ViteReactJS20) | Базовый шаблон Vite (vanilla JS, без React) — стартовая точка сборки |
 | [ViteReactJS21](ViteReactJS21) | **useContext**: переключение светлой/тёмной темы приложения |
 | [ViteReactJS22](ViteReactJS22) | Context + кастомный хук `useAuth`: вход, регистрация, гость, экраны и темы |
-| [ViteReactJS23](ViteReactJS23) | **API + fetch**: поиск изображений Pixabay с состояниями loading / error |
+| [ViteReactJS23](ViteReactJS23) | **API + fetch**: поиск изображений Pixabay с состояниями loading / error (ключ задаётся в `.env.local`) |
 | [ViteReactJS24](ViteReactJS24) | NASA Images API: «Cosmic Explorer» — галерея из 10 космических снимков |
 | [ViteReactJS25](ViteReactJS25) | Props + `useState`: карточка игры с отзывами (показать/скрыть) |
 | [ViteReactJS26](ViteReactJS26) | **react-hook-form**: форма отзыва с валидацией (email, длина текста) |

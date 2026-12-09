@@ -1,21 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import './App.css';
-import Dialog from "./components/Dialog.jsx";
+import Dialog from "./Dialog.jsx";
 
 const App = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [modalContainer, setModalContainer] = useState(null);
-
-    useEffect(() => {
-        const div = document.createElement('div');
-        div.id = 'modal-root'; // за бажання, цей див можна зробити в index.html після id="root"
-        document.body.appendChild(div);
-        setModalContainer(div);
-
-        return () => {
-            document.body.removeChild(div);
-        };
-    }, []);
+    // Окремий root дає модальному вікну накладатися поверх макета застосунку.
+    const modalContainer = document.getElementById('modal-root');
 
     return (
         <div className="container">

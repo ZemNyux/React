@@ -12,7 +12,6 @@ function App() {
     useEffect(() => {
         let isCancelled = false;
 
-        setIsLoading(true);
         fetch('https://randomuser.me/api/?results=10')
             .then(response => response.json())
             .then(data => {

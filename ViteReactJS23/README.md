@@ -1,5 +1,14 @@
 # React + Vite
 
+## Ключ API Pixabay
+
+Перед запуском створіть `.env.local` на основі `.env.example` і задайте ключ Pixabay у змінній `VITE_PIXABAY_API_KEY`. Змінні з префіксом `VITE_` потрапляють у клієнтський код, тому використовуйте окремий ключ для демо і замініть ключ, який уже публікувався.
+
+```bash
+npm install
+npm run dev
+```
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

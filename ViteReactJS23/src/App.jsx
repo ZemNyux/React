@@ -7,9 +7,16 @@ const PixabaySearch = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const apiKey = '50059311-67b92461e0c6542f48deaee0e';
+  // Зберігаємо ключ у .env.local; Vite включає змінні VITE_ у клієнтський бандл.
+  const apiKey = import.meta.env.VITE_PIXABAY_API_KEY;
 
   const searchImages = async () => {
+    if (!apiKey) {
+      setResults([]);
+      setError('Додайте VITE_PIXABAY_API_KEY до файлу .env.local, щоб шукати зображення.');
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setResults([]);

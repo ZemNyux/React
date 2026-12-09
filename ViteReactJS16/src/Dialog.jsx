@@ -1,17 +1,24 @@
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
+import { createPortal } from 'react-dom';
 
 function Dialog({ title, message, footer = [], isOpen, onClose, modalContainer }) {
     if (!isOpen || !modalContainer) return null;
 
-    return (
+    return createPortal((
         <div
             className="modal show"
-            style={{ display: 'block', position: 'initial' }}
+            style={{ display: 'block' }}
         >
             <Modal.Dialog>
-                <Modal.Header closeButton onHide={onClose}>
+                <Modal.Header>
                     <Modal.Title>{title}</Modal.Title>
+                    <button
+                        type="button"
+                        className="btn-close"
+                        aria-label="Закрити"
+                        onClick={onClose}
+                    />
                 </Modal.Header>
 
                 <Modal.Body>
@@ -23,7 +30,7 @@ function Dialog({ title, message, footer = [], isOpen, onClose, modalContainer }
                         <Button
                             key={index}
                             variant="secondary"
-                            onClick={() => console.log(item)} // додай свою логіку при потребі
+                            onClick={onClose}
                         >
                             {item}
                         </Button>
@@ -31,7 +38,7 @@ function Dialog({ title, message, footer = [], isOpen, onClose, modalContainer }
                 </Modal.Footer>
             </Modal.Dialog>
         </div>
-    );
+    ), modalContainer);
 }
 
 export default Dialog;

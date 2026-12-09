@@ -1,4 +1,4 @@
-import React, {useState, useActionState, useEffect} from 'react';
+import {useState, useActionState} from 'react';
 import './css/Anketa.css';
 /* у файл зі стилями потрібно додати:
 .anketa-error {
@@ -36,72 +36,61 @@ const Anketa = () => {
     // стан помилок
     const [errors, setErrors] = useState({});
 
-    // ефект для примусового оновлення форми після появи помилок
-    useEffect(() => {
-        // якщо є помилки, примусово оновлюємо форму, щоб відобразити чекбокси та радіокнопки
-        if (Object.keys(errors).length > 0) {
-            setFormState((prev) => ({
-                ...prev,
-                gender: prev.gender, // зберігаємо радіокнопки
-                languages: [...prev.languages], // зберігаємо чекбокси
-            }));
-        }
-    }, [errors]);
-
     // функція валідації форми
-    const validateForm = () => {
+    // Перевіряємо дані цієї відправки: setFormState не оновлює поточний рендер синхронно.
+    const validateForm = (values = formState) => {
         const newErrors = {};
 
         // логін: обов’язковий, 3-20 символів, тільки літери, цифри, підкреслення
-        if (!formState.login) {
+        if (!values.login) {
             newErrors.login = 'Логін обов’язковий';
-        } else if (!/^[a-zA-Z0-9_]{3,20}$/.test(formState.login)) {
+        } else if (!/^[a-zA-Z0-9_]{3,20}$/.test(values.login)) {
             newErrors.login = 'Логін повинен бути 3-20 символів, тільки літери, цифри, підкреслення';
         }
 
         // пароль: обов’язковий, мінімум 8 символів, повинен містити літери та цифри
-        if (!formState.password) {
+        if (!values.password) {
             newErrors.password = 'Пароль обов’язковий';
-        } else if (formState.password.length < 8 || !/[a-zA-Z]/.test(formState.password) || !/[0-9]/.test(formState.password)) {
+        } else if (values.password.length < 8 || !/[a-zA-Z]/.test(values.password) || !/[0-9]/.test(values.password)) {
             newErrors.password = 'Пароль повинен бути мінімум 8 символів, містити літери та цифри';
         }
 
         // підтвердження пароля: має збігатися з паролем
-        if (!formState.confirmPassword) {
+        if (!values.confirmPassword) {
             newErrors.confirmPassword = 'Підтвердження пароля обов’язкове';
-        } else if (formState.confirmPassword !== formState.password) {
+        } else if (values.confirmPassword !== values.password) {
             newErrors.confirmPassword = 'Паролі не збігаються';
         }
 
         // електронна пошта: якщо вказана, має бути коректною
-        if (formState.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email)) {
+        if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
             newErrors.email = 'Введіть коректну електронну пошту';
         }
 
         // телефон: якщо вказаний, має відповідати формату (наприклад, +380630300035)
-        if (formState.phone && !/^\+?\d{10,15}$/.test(formState.phone.replace(/\D/g, ''))) {
+        if (values.phone && !/^\+?\d{10,15}$/.test(values.phone.replace(/\D/g, ''))) {
             newErrors.phone = 'Введіть коректний номер телефону (10-15 цифр)';
         }
 
         // веб-сайт: якщо вказаний, має бути коректним URL
-        if (formState.website && !/^https?:\/\/[^\s/$.?#].[^\s]*$/.test(formState.website)) {
+        if (values.website && !/^https?:\/\/[^\s/$.?#].[^\s]*$/.test(values.website)) {
             newErrors.website = 'Введіть коректний URL (наприклад, https://alex.com)';
         }
 
         // повне ім’я: якщо вказане, мінімум 2 слова, 2-50 символів
-        if (formState.fullname && (formState.fullname.trim().split(/\s+/).length < 2 || formState.fullname.length > 50)) {
+        if (values.fullname && (values.fullname.trim().split(/\s+/).length < 2 || values.fullname.length > 50)) {
             newErrors.fullname = 'Повне ім’я має містити мінімум 2 слова і не перевищувати 50 символів';
         }
 
         // стать: обов’язкова
-        if (!formState.gender) {
+        if (!values.gender) {
             newErrors.gender = 'Виберіть стать';
         }
 
         // дата народження: якщо вказана, користувач має бути старше 18 років
-        if (formState.dob) {
+        if (values.dob) {
             const today = new Date();
-            const dob = new Date(formState.dob);
+            const dob = new Date(values.dob);
             let age = today.getFullYear() - dob.getFullYear();
             const monthDiff = today.getMonth() - dob.getMonth();
             if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
@@ -113,34 +102,34 @@ const Anketa = () => {
         }
 
         // місто: обов’язкове
-        if (!formState.city) {
+        if (!values.city) {
             newErrors.city = 'Виберіть місто';
         }
 
         // улюблене число: якщо вказане, має бути від 1 до 100
-        if (formState.number && (formState.number < 1 || formState.number > 100)) {
+        if (values.number && (values.number < 1 || values.number > 100)) {
             newErrors.number = 'Число має бути від 1 до 100';
         }
 
         // мови: мінімум одна мова
-        if (formState.languages.length === 0) {
+        if (values.languages.length === 0) {
             newErrors.languages = 'Виберіть хоча б одну мову';
         }
 
         // професія: обов’язково вказати
-        if (!formState.profession) {
+        if (!values.profession) {
             newErrors.profession = 'Виберіть сферу діяльності';
         }
 
         // додаткова інформація: максимум 500 символів
-        if (formState.additionalInfo.length > 500) {
+        if (values.additionalInfo.length > 500) {
             newErrors.additionalInfo = 'Максимум 500 символів';
         }
 
         // фото: якщо вказане, тільки зображення (jpeg, png), максимум 5 МБ
-        if (formState.photo && !['image/jpeg', 'image/png'].includes(formState.photo.type)) {
+        if (values.photo && !['image/jpeg', 'image/png'].includes(values.photo.type)) {
             newErrors.photo = 'Допустимі тільки файли JPEG або PNG';
-        } else if (formState.photo && formState.photo.size > 5 * 1024 * 1024) {
+        } else if (values.photo && values.photo.size > 5 * 1024 * 1024) {
             newErrors.photo = 'Файл не повинен перевищувати 5 МБ';
         }
 
@@ -149,7 +138,7 @@ const Anketa = () => {
     };
 
     // хук useActionState
-    const [State, formAction, isPending] = useActionState(
+    const [, formAction, isPending] = useActionState(
         async (prevState, formData) => {
             // синхронізуємо formState з FormData перед валідацією
             const updatedState = {
@@ -162,7 +151,7 @@ const Anketa = () => {
             setFormState(updatedState);
 
             // перевіряємо валідацію
-            if (!validateForm()) {
+            if (!validateForm(updatedState)) {
                 return updatedState; // повертаємо оновлений стан
             }
 
@@ -496,4 +485,3 @@ const Anketa = () => {
 };
 
 export default Anketa;
-// Anketa.css і App.jsx знаходяться за посиланням https://gist.github.com/sunmeat/63454451326d878674721a32a23d9fe6 !!!
